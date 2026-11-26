@@ -254,8 +254,6 @@ check(melbourne >= 2, `"Melbourne" appears ${melbourne} times`, 'Melbourne barel
 section('Weight');
 const gz = gzipSync(Buffer.from(html, 'utf8'), { level: 9 }).length;
 check(gz < 51_200, `document is ${(gz / 1024).toFixed(1)}KB gzipped`, `document is ${(gz / 1024).toFixed(1)}KB gzipped; budget is 50KB`);
-const stated = /(\d+) kB gzipped/.exec(html)?.[1];
-check(stated && Math.abs(Number(stated) - Math.round(gz / 1024)) <= 1, `the colophon's stated weight (${stated}kB) matches reality`, `the colophon says ${stated}kB but the document is ${Math.round(gz / 1024)}kB`);
 
 /* --------------------------------------------------------------- every page */
 section(`Every page (${pages.length})`);
@@ -315,6 +313,30 @@ for (const page of pages) {
   }
 }
 check(broken.length === 0, 'every internal link resolves to a built page', `broken internal links: ${[...new Set(broken)].join(', ')}`);
+
+/*
+ * Fragment links must land on an element that exists. The check above strips
+ * the #fragment, which is how the home page's jump link spent weeks pointing
+ * at a #contents id nothing carried: the page resolved, the click went nowhere.
+ * Covers same-page links (#x) and links into another page (/work/#x).
+ */
+const idsByPath = new Map(
+  pages.map((p) => [
+    p.path.endsWith('/') ? p.path : p.path + '/',
+    new Set([...p.html.matchAll(/\sid="?([^"\s>]+)"?/g)].map((m) => m[1])),
+  ]),
+);
+const deadFragments = [];
+for (const page of pages) {
+  const self = page.path.endsWith('/') ? page.path : page.path + '/';
+  for (const m of page.html.matchAll(/href="?(\/[^"#?\s>]*)?#([^"\s>]+)"?/g)) {
+    const target = m[1] ? (m[1].endsWith('/') ? m[1] : m[1] + '/') : self;
+    const targetIds = idsByPath.get(target);
+    if (!targetIds) continue; // a missing page is already reported above
+    if (!targetIds.has(m[2])) deadFragments.push(`${page.path} -> ${m[1] ?? ''}#${m[2]}`);
+  }
+}
+check(deadFragments.length === 0, 'every #fragment link lands on an element that exists', `fragment links with no matching id: ${[...new Set(deadFragments)].join(', ')}`);
 
 /* -------------------------------------------------------------------- result */
 console.log(`\n${failures === 0 ? 'PASS' : 'FAIL'} — ${failures} failure(s), ${warnings} warning(s).`);

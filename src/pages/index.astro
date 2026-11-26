@@ -19,8 +19,6 @@ import { site } from '../site.config';
 const projects = await getProjects();
 const graph = buildHomeGraph({ modified: new Date().toISOString(), projects });
 
-/** Replaced after the build with the real gzipped weight of this page. */
-const WEIGHT_TOKEN = '00 kB';
 const about = site.sections.about;
 ---
 
@@ -31,8 +29,8 @@ const about = site.sections.about;
   <main id="main">
     <TitleWall count={projects.length} />
 
-    <section aria-labelledby="work-heading">
-      <h2 class="visually-hidden" id="work-heading">Apps by {site.identity.name}</h2>
+    <section id="key-projects" aria-labelledby="work-heading">
+      <h2 class="visually-hidden" id="work-heading">{site.sections.work.listLabel} by {site.identity.name}</h2>
       {
         projects.map((project, i) => (
           <Entry project={project} position={i} total={projects.length} />
@@ -56,5 +54,5 @@ const about = site.sections.about;
   </main>
 
   <Contact />
-  <SiteFooter weight={WEIGHT_TOKEN} />
+  <SiteFooter />
 </Base>

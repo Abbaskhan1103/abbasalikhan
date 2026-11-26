@@ -218,7 +218,7 @@ export const site = {
        * the number of live projects.
        */
       standfirst:
-        'Ali makes small, opinionated apps from a desk in Melbourne, Australia. {count} of them are listed here.',
+        'Ali makes small, opinionated apps from a desk in Melbourne, Australia. {count} of the key ones are here.',
       /** Hairline-separated rows beside the name. Keep every value knowable and true. */
       facts: [
         {
@@ -234,7 +234,7 @@ export const site = {
         { label: '', value: 'iOS, Android and Windows' },
       ] as Fact[],
       /** The only affordance above the fold. `{range}` becomes e.g. "01—03". */
-      indexLink: '↓ {range} The index',
+      indexLink: '↓ {range} Key projects',
     },
 
     /** 01 - the numbered contents table. */
@@ -313,11 +313,6 @@ export const site = {
         { label: 'Design', items: ['UI and UX design', 'Product design'] },
         { label: 'AI', items: ['Agentic design and development'] },
         { label: 'Automation', items: ['Workflows', 'Automations', 'Integrations'] },
-        /*
-         * Domains rather than tools. These three are the fields the shipped
-         * work actually sits in, so the row stays true as the catalogue grows.
-         */
-        { label: 'Domains', items: ['Community software', 'Home media', 'Reading'] },
       ] as Array<{ label: string; items: string[] }>,
     },
 
@@ -333,11 +328,16 @@ export const site = {
       note: 'Melbourne, Australia.',
     },
 
-    /** /work/ - the full catalogue. */
+    /**
+     * /work/ - the key projects. A selection, not the full list: keep the copy
+     * from reading as if these are the only things he has built.
+     */
     work: {
       label: 'Work',
-      heading: 'Some of what I have built.',
-      lede: 'A few of the apps I have designed, built and released on my own. Each one started as something I needed and could not buy.',
+      heading: 'Key projects.',
+      lede: 'Picked from a longer list of things I have built. Each one started as something I needed and could not buy, and each was designed, built and released on my own.',
+      /** Names the project list for screen readers, on /work/ and the home page. */
+      listLabel: 'Key projects',
     },
 
     /** /work/<slug>/ - headings inside a project page. */
@@ -346,7 +346,7 @@ export const site = {
       approach: 'The approach',
       capabilities: 'What it does',
       next: 'Where it is now',
-      backToWork: 'All work',
+      backToWork: 'Back to work',
       nextProject: 'Next',
     },
 
@@ -357,17 +357,6 @@ export const site = {
       lede: 'Software engineer in Melbourne, Australia. I build apps on off hours, from ideation to deployment.',
     },
 
-    /** 07 - the colophon band. */
-    colophon: {
-      label: 'Colophon',
-      /** Heading above the contact line. */
-      heading: 'Get in touch',
-      /**
-       * The closing note. `{weight}` is replaced at build time with the real
-       * gzipped page weight, because a colophon that lies is worse than none.
-       */
-      note: 'Set in Bodoni Moda and Archivo, both self-hosted. Twelve-column grid, 24px baseline. {weight}, no runtime framework, no analytics, no third-party requests, no cookies. Melbourne, {year}.',
-    },
   },
 
   /**

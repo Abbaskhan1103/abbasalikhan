@@ -1444,6 +1444,13 @@ h4 {
   color: var(--text-secondary);
 }
 
+/* As an inline box the icons sat with their bottom edge on the text baseline,
+   which put their centres about 4px above the words beside them. As a block
+   the cell is exactly as tall as the icons, and the row centres the cell. */
+.catalogue__meta > .platforms {
+  display: flex;
+}
+
 /* The product's own icon. Framed identically everywhere so three apps with
    three different visual languages still read as one catalogue. */
 .appmark {
@@ -1733,6 +1740,27 @@ h4 {
   }
   .catalogue__row--post .catalogue__tagline {
     grid-column: 1 / -1;
+  }
+
+  /* The header and every row used to be separate grids, each sizing its own
+     columns. The last track was `auto`, so "Beta" and "In development" gave
+     each row a different status width, and the 1fr name track absorbed the
+     difference: Field, Runs on and Status drifted left or right row by row.
+     One grid on the list, inherited through subgrid by each <li> and each row
+     link, gives every row the same column lines. The metadata tracks keep
+     their old minimums but can grow if a future value is longer. */
+  .catalogue--projects {
+    display: grid;
+    grid-template-columns:
+      2.5rem minmax(15rem, 1fr) minmax(9rem, max-content)
+      minmax(6rem, max-content) max-content;
+    column-gap: var(--gutter);
+  }
+  .catalogue--projects > li,
+  .catalogue--projects .catalogue__row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
   }
 }
 
@@ -2089,22 +2117,11 @@ h4 {
   max-width: 100%;
 }
 
-.colophon__note {
-  grid-column: 1 / -1;
-  font-size: var(--t-caption);
-  line-height: var(--lh);
-  color: var(--text-muted);
-  max-width: 46ch;
-}
-
 @media (min-width: 1024px) {
   .colophon__contact {
     grid-column: 1 / span 7;
   }
-  .colophon__note {
-    grid-column: 9 / span 4;
   }
-}
 
 .footstrip {
   position: relative;

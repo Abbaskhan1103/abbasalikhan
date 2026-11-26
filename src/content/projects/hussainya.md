@@ -8,7 +8,7 @@ summary: >-
   chats and screenshots.
 category: Community
 platforms: [iOS, Android]
-status: Beta
+status: Shipped
 year: '2026'
 highlights:
   - Follow a centre and its events fill your calendar
@@ -41,8 +41,7 @@ approach: >-
   your centre than be technically correct on my own.
 
 next: >-
-  It is in private beta. Testers have it; both app stores still say coming
-  soon. The directory is seventy-odd centres, and keeping it right is the
+  It is live now. The directory is seventy-odd centres, and keeping it right is the
   part that never finishes. The last batch I added was forty-four, each one
   checked against the centre’s own web page, and five more were thrown out
   because I could not confirm they were real, distinct centres rather than a

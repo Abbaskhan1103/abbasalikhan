@@ -48,7 +48,6 @@ const roleValue = site.sections.entry.roleValue;
 const folio = projectIndex(index);
 const spillRule = data.accent ? `#plate-${project.id}{--spill:${data.accent}}` : null;
 const state = data.status === 'Prototype' ? 'quiet' : 'live';
-const WEIGHT_TOKEN = '00 kB';
 
 /** Falls back to the plain highlights when no expanded capabilities are set. */
 const capabilities =
@@ -232,5 +231,5 @@ const capabilities =
   </main>
 
   <Contact />
-  <SiteFooter weight={WEIGHT_TOKEN} />
+  <SiteFooter />
 </Base>

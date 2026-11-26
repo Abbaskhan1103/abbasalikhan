@@ -18,7 +18,6 @@ const projects = await getProjects();
 const graph = buildWorkGraph({ modified: new Date().toISOString(), projects });
 const w = site.sections.work;
 const cols = site.sections.contents.columns;
-const WEIGHT_TOKEN = '00 kB';
 ---
 
 <Base
@@ -37,8 +36,8 @@ const WEIGHT_TOKEN = '00 kB';
 
     <Rule />
 
-    <section class="section shell" aria-label="All projects">
-      <ol class="catalogue">
+    <section class="section shell" aria-label={w.listLabel}>
+      <ol class="catalogue catalogue--projects">
         <li class="catalogue__head" aria-hidden="true">
           <span class="label">{cols.folio}</span>
           <span class="label">{cols.name}</span>
@@ -79,5 +78,5 @@ const WEIGHT_TOKEN = '00 kB';
   </main>
 
   <Contact />
-  <SiteFooter weight={WEIGHT_TOKEN} />
+  <SiteFooter />
 </Base>

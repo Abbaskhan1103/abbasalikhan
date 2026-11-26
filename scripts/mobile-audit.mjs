@@ -34,7 +34,7 @@ for (const width of WIDTHS) {
     const p = await b.newPage({ viewport: { width, height: 780 }, deviceScaleFactor: 2, isMobile: width < 700, hasTouch: width < 700 });
     const errs = [];
     p.on('pageerror', (e) => errs.push(e.message));
-    await p.goto('http://localhost:4321' + path, { waitUntil: 'load' });
+    await p.goto((process.env.BASE ?? 'http://localhost:4321') + path, { waitUntil: 'load' });
     await p.waitForTimeout(350);
 
     const r = await p.evaluate(async (w) => {

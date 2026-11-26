@@ -30,7 +30,6 @@ const graph = buildPlainGraph({
   path: '/writing/',
   name: `Writing by ${site.identity.name}`,
 });
-const WEIGHT_TOKEN = '00 kB';
 
 const dateline = (d: Date) =>
   new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
@@ -74,5 +73,5 @@ const dateline = (d: Date) =>
   </main>
 
   <Contact />
-  <SiteFooter weight={WEIGHT_TOKEN} />
+  <SiteFooter />
 </Base>

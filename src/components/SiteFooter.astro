@@ -1,13 +1,14 @@
 ---
 import { site, fill } from '../site.config';
 
-interface Props {
-  /** Real gzipped page weight, written in after the build. */
-  weight: string;
-}
-
-const { weight } = Astro.props;
-const { sections, footer, theme } = site;
+/**
+ * The closing band: copyright, crop marks and the press bar.
+ *
+ * It used to carry a colophon note stating the page's own gzipped weight, which
+ * is why the build measured every page. That line is gone, and so is the
+ * measuring step in `npm run finalize`.
+ */
+const { footer, theme } = site;
 const year = new Date().getFullYear();
 
 const press = [theme.background, '#171613', '#2a2823', '#a8a296', '#e8e4da', theme.accent];
@@ -20,7 +21,6 @@ const press = [theme.background, '#171613', '#2a2823', '#a8a296', '#e8e4da', the
       <span class="crop" data-corner="right" aria-hidden="true"></span>
 
       <p class="label">{fill(footer.copyright, { year })}</p>
-      <p class="colophon__note">{fill(sections.colophon.note, { weight, year })}</p>
 
       <span class="press" aria-hidden="true">
         {press.map(() => <span></span>)}

@@ -28,11 +28,9 @@ npm run preview    # serve dist/ exactly as it will be served in production
 ```
 
 `npm run build` runs three things in order: `astro check` (types and content
-schema), the build, then `npm run postbuild`, which measures the page's real
-gzipped weight and writes it into the colophon, and hashes every inline style
-and script into the Content-Security-Policy. Neither post-build step can be
-skipped, because the colophon would then state a false size and the CSP would
-block the fonts.
+schema), the build, then `npm run finalize`, which hashes every inline style and
+script into the Content-Security-Policy. That last step cannot be skipped: the
+CSP would otherwise block the fonts.
 
 ---
 
