@@ -1164,12 +1164,8 @@ h4 {
   flex-direction: column;
 }
 
-.practice__note {
-  display: grid;
-  grid-template-columns: 3ch 1fr;
-  column-gap: var(--s2);
-  border-top: 1px solid var(--hairline);
-  padding-block: var(--s1);
+.practice__intro {
+  max-width: 32ch;
   font-size: var(--t-caption);
   line-height: var(--lh);
   color: var(--text-secondary);
@@ -1179,16 +1175,46 @@ h4 {
   grid-column: 1 / -1;
 }
 
-/* Drop cap on the first paragraph only. */
-.practice__body > .prose:first-child::first-letter {
-  font-family: var(--font-display);
+/* Numbered principles: folio, title, one or two plain sentences, hairline rules
+   between them, the same furniture as the catalogue on /work/. */
+.principles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.principle {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr);
+  column-gap: var(--s2);
+  align-items: baseline;
+  padding-block: var(--s3);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.principle__no {
+  color: var(--text-muted);
+}
+
+.principle__title {
+  margin: 0;
+  font-size: var(--t-lede);
   font-weight: 500;
-  font-variation-settings: 'opsz' 72;
-  font-size: calc(var(--t-body) * 3.6);
-  line-height: 0.82;
-  float: left;
-  margin: 0.06em 0.12em -0.06em 0;
+  line-height: 1.25;
   color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.principle__body {
+  grid-column: 2;
+  max-width: 58ch;
+  margin: var(--s1) 0 0;
+  font-size: var(--t-body);
+  line-height: var(--lh);
+  color: var(--text-secondary);
+  /* Avoids a lone word on the last line ("list." on its own at desktop). */
+  text-wrap: pretty;
 }
 
 .practice__portrait {

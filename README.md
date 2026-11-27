@@ -1,6 +1,6 @@
 # abbasalikhan.com
 
-The personal site of Abbas Ali Khan, a software engineer in Melbourne.
+The personal site of Abbas Ali Khan, an AI engineer in Melbourne.
 
 Static, self-contained and fast: no runtime framework, no analytics, no cookies,
 no third-party requests of any kind. Every word, link and colour comes from one
@@ -94,7 +94,7 @@ a printed specimen list, which is the default treatment and needs no assets.
 | Name, role, location, email, portrait, social links | `src/site.config.ts` |
 | Navigation | `src/site.config.ts` -> `nav` |
 | Skills block on /about/ | `src/site.config.ts` -> `sections.skills` (empty = hidden) |
-| All section copy: standfirst, practice note, marginalia, colophon | `src/site.config.ts` |
+| All section copy: standfirst, practice principles, skills, contact | `src/site.config.ts` |
 | SEO title, description, social card text | `src/site.config.ts` → `seo` |
 | Projects | `src/content/projects/*.md` |
 | Project field rules and validation | `src/content.config.ts` |
@@ -151,12 +151,12 @@ than any markup, and none of them can be done from this repo.
 ### Do these first
 
 - [ ] **Fix the LinkedIn headline.** `linkedin.com/in/abbasalikhan-au` currently
-      reads "AI Automation, Business Analysis, Data", which contradicts
-      "software engineer". A search engine cross-checks the site's claim
+      reads "AI Automation, Business Analysis, Data", which does not match
+      "AI engineer". A search engine cross-checks the site's claim
       against your strongest external profile, and a mismatch stalls the whole
       thing. Every other signal is downstream of this one.
 - [ ] Set the LinkedIn **website field** to `https://abbasalikhan.com` and open
-      the About section with "Abbas Ali Khan is an independent app maker based in
+      the About section with "Abbas Ali Khan is an AI engineer based in
       Melbourne, Australia."
 - [x] ~~Add a portrait.~~ Done. `src/assets/portrait.jpg`, shown on /about/ and
       declared in the Person schema. To replace it, drop a new square image over

@@ -85,7 +85,7 @@ export const site = {
     nameLines: ['Abbas', 'Ali', 'Khan'],
     /** Other spellings people search for. Feeds structured data only. */
     alternateNames: ['Ali Khan', 'Abbas Khan', 'Abbas A. Khan'],
-    role: 'Software engineer',
+    role: 'AI engineer',
     location: {
       city: 'Melbourne',
       region: 'Victoria',
@@ -152,15 +152,15 @@ export const site = {
   // --------------------------------------------------------------------- seo
   seo: {
     /** Under 60 characters so search results do not truncate it. */
-    title: 'Abbas Ali Khan | Software Engineer in Melbourne',
+    title: 'Abbas Ali Khan | AI Engineer in Melbourne',
     /** 150 to 160 characters. This is the sentence shown under the result. */
     description:
-      'Abbas Ali Khan is a software engineer in Melbourne, Australia. Outside work he designs, builds and ships his own apps for reading, home media and community.',
+      'Abbas Ali Khan is an AI engineer in Melbourne, Australia. Outside work he designs, builds and ships his own apps for reading, home media and community.',
     /** Short human phrase used after the name in social titles. */
-    tagline: 'Software engineer, Melbourne',
+    tagline: 'AI engineer, Melbourne',
     ogImage: '/og.png',
     ogImageAlt:
-      'Abbas Ali Khan, software engineer in Melbourne, Australia.',
+      'Abbas Ali Khan, AI engineer in Melbourne, Australia.',
     locale: 'en-AU',
     ogLocale: 'en_AU',
     /**
@@ -208,7 +208,7 @@ export const site = {
     titleWall: {
       /** Three label-over-value cells above the name. */
       credits: [
-        { label: 'Role', value: 'Software engineer' },
+        { label: 'Role', value: 'AI engineer' },
         { label: 'Place', value: 'Melbourne, Australia' },
       ] as Fact[],
       /**
@@ -223,7 +223,7 @@ export const site = {
       facts: [
         {
           label: '',
-          value: 'Software engineer by day, vibe coder by night',
+          value: 'AI engineer by day, vibe coder by night',
           gloss: {
             term: 'vibe coder',
             label: 'What is a vibe coder?',
@@ -263,33 +263,39 @@ export const site = {
       ordinal: 'Entry {n} of {total}',
     },
 
-    /** 06 - the practice note. */
+    /** The practice: numbered principles on /about/. */
     practice: {
       label: 'The practice',
-      heading: 'How this works',
+      /** One plain line of context under the label. Empty string hides it. */
+      intro: 'The rules I keep to on anything I build outside work.',
       /**
-       * First person, in his own voice. The standfirst above is third person and
-       * carries the search-facing sentence; this is the part a human reads to
-       * decide whether they like him. Read it and make it sound like you.
-       *
-       * The first paragraph takes a drop cap.
+       * Written for peers and the curious, in a plain, direct voice. Each one is
+       * something he actually holds to: add, cut or reorder freely, but keep
+       * every line true. Ordered the way a project runs, from picking the
+       * problem to someone relying on the result.
        */
-      paragraphs: [
-        'Most of what I build for myself started the same way. Something I used every day was worse than it needed to be, nobody was going to fix it, and the fix was small enough that one person could do it. So I did it, and then kept going until the thing was genuinely usable rather than merely demonstrable. None of it was planned as a body of work.',
-        'What they have in common is a conviction about ownership. The things you already own should stay yours: your files, your library, what you read, what your own week looks like. A lot of software treats those as something to hold on your behalf, behind an account you have to keep alive and a subscription that renews whether you opened the app or not. I did not want to build more of that.',
-        'A promise not to misuse what you own is worth very little by itself, because whoever made it can change their mind or need the money. So where I can, I try to make the promise structural instead: not a line in a policy, but something the software has no ability to do in the first place. That is harder to build, and it is the only version of the promise I would believe coming from someone else. What I am after in the end is software that is finished, in the old sense. It does the thing, it asks nothing monthly, and it does not need me to stay interested for it to keep working.',
-      ],
-      /**
-       * Numbered marginalia in the left column. One line each. These are notes,
-       * not claims: keep them true.
-       */
-      marginalia: [
-        'The projects listed here began as problems I had myself.',
-        'Built solo. Design, code, release notes.',
-        'The status on each entry is honest, not optimistic.',
-        'There is a Pakistani musician with this name. This is the other Abbas Ali Khan.',
-        'Melbourne, Australia. Reachable on LinkedIn.',
-      ],
+      principles: [
+        {
+          title: 'Start with a real problem',
+          body: 'Usually one of mine, or one the people around me keep running into. If I would not use it myself, I am the wrong person to build it.',
+        },
+        {
+          title: 'Know what done looks like first',
+          body: 'Before I build anything, I write down what the finished thing has to do. Everything after that gets checked against the list.',
+        },
+        {
+          title: 'Security from day one',
+          body: 'It is not a pass I do at the end. Gaps get closed while the thing is being built, so the people using it are never the ones who find them.',
+        },
+        {
+          title: 'Only ask for what is needed',
+          body: 'If an app does not need a piece of information to work, it does not ask for it. Anything I never collect is something I never have to protect.',
+        },
+        {
+          title: 'Real users over demos',
+          body: 'Working on my own phone does not count. It is done when someone other than me relies on it, and it holds up.',
+        },
+      ] as Array<{ title: string; body: string }>,
     },
 
     /**
@@ -354,7 +360,7 @@ export const site = {
     about: {
       label: 'About',
       /** Doubles as the page's h1. See the note in src/pages/about.astro. */
-      lede: 'Software engineer in Melbourne, Australia. I build apps on off hours, from ideation to deployment.',
+      lede: 'AI engineer in Melbourne, Australia. I build apps on off hours, from ideation to deployment.',
     },
 
   },

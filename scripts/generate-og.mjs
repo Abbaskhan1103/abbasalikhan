@@ -25,7 +25,7 @@ const HAIRLINE = '#2A2823';
 const ACCENT = '#00A19B';
 
 const NAME = ['Abbas', 'Ali Khan'];
-const ROLE = 'SOFTWARE ENGINEER';
+const ROLE = 'AI ENGINEER';
 const PLACE = 'MELBOURNE, AUSTRALIA';
 const SITE = 'ABBASALIKHAN.COM';
 
@@ -57,7 +57,7 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" 
   <line x1="72" y1="516" x2="392" y2="516" stroke="${ACCENT}" stroke-width="2"/>
 
   <text x="72" y="566" font-family="${TEXT}" font-size="21" font-weight="400"
-        fill="${MUTED}">Three apps, designed and built solo.</text>
+        fill="${MUTED}">Key projects, designed and built solo.</text>
   <text x="1128" y="566" text-anchor="end" font-family="${TEXT}" font-size="19" font-weight="600"
         fill="${MUTED}" letter-spacing="3.1">${escape(SITE)}</text>
 

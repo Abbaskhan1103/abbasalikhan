@@ -31,6 +31,10 @@ const pageId = (path: string) => `${absoluteUrl(path)}#webpage`;
 function personNode() {
   const { identity, seo } = site;
   const loc = identity.location;
+  /* The role mid-sentence: "AI engineer" stays as is, "Software engineer" becomes "software engineer". */
+  const roleInSentence = /^[A-Z]{2,}\b/.test(identity.role)
+    ? identity.role
+    : identity.role.charAt(0).toLowerCase() + identity.role.slice(1);
 
   const person: Record<string, unknown> = {
     '@type': 'Person',
@@ -46,7 +50,7 @@ function personNode() {
      * name, both with Wikipedia articles. This states plainly which person the
      * site is about rather than leaving a search engine to guess.
      */
-    disambiguatingDescription: `${identity.name} the software engineer based in ${loc.city}, ${loc.country}, who designs and ships his own apps. Not the Pakistani singer-songwriter or the Bangladeshi politician of the same name.`,
+    disambiguatingDescription: `${identity.name} the ${roleInSentence} based in ${loc.city}, ${loc.country}, who designs and ships his own apps. Not the Pakistani singer-songwriter or the Bangladeshi politician of the same name.`,
     url: `${site.url}/`,
     mainEntityOfPage: { '@id': pageId('/') },
     address: {

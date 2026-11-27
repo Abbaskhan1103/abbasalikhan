@@ -73,19 +73,21 @@ const portrait = identity.portrait;
         <h2 class="label label--spaced" id="practice-heading">
           {practice.label}
         </h2>
-        {
-          practice.marginalia.map((note, i) => (
-            <p class="practice__note">
-              <span class="label" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <span>{note}</span>
-            </p>
-          ))
-        }
+        {practice.intro && <p class="practice__intro">{practice.intro}</p>}
       </div>
 
-      <div class="practice__body">
-        {practice.paragraphs.map((paragraph) => <p class="prose">{paragraph}</p>)}
-      </div>
+      {/* An <ol> so the numbering is announced; the visible folio is decoration. */}
+      <ol class="practice__body principles">
+        {
+          practice.principles.map((principle, i) => (
+            <li class="principle">
+              <span class="label principle__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="principle__title">{principle.title}</h3>
+              <p class="principle__body">{principle.body}</p>
+            </li>
+          ))
+        }
+      </ol>
     </section>
 
     {/*
