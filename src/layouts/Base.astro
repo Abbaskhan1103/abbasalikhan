@@ -109,8 +109,16 @@ const ogImage = absoluteUrl(ogImagePath);
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-text" preload />
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/*
+      Favicons from a favicon.io export, dropped into public/ unchanged. The
+      .ico carries 16, 32 and 48px; Google's search results want a multiple of
+      48, so the .ico is listed first. Replace the files to change the icon.
+    */}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     {/*

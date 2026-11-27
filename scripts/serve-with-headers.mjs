@@ -34,6 +34,8 @@ const TYPES = {
   '.webp': 'image/webp',
   '.avif': 'image/avif',
   '.woff2': 'font/woff2',
+  '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
 };
@@ -110,7 +112,9 @@ createServer(async (req, res) => {
   const headers = { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' };
   for (const rule of rules) {
     if (matches(rule.pattern, pathname)) {
-      for (const [name, value] of rule.headers) headers[name] = value;
+      // Lower-cased so a _headers Content-Type replaces the default instead of
+      // being sent alongside it, which is how Cloudflare treats it.
+      for (const [name, value] of rule.headers) headers[name.toLowerCase()] = value;
     }
   }
 

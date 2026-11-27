@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 /**
- * Generates public/og.png (the 1200x630 social card) and public/apple-touch-icon.png.
+ * Generates public/og.png (the 1200x630 social card) and one card per project.
+ *
+ * It does not touch the favicons. Those come from a favicon.io export dropped
+ * into public/ as-is (favicon.ico, favicon-16x16.png, favicon-32x32.png,
+ * apple-touch-icon.png, android-chrome-192x192.png, android-chrome-512x512.png).
  *
  * Run with `npm run og`. The output is committed to the repo rather than built
  * on every deploy, because rendering text depends on fonts installed on the
@@ -67,12 +71,6 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" 
     .join('\n  ')}
 </svg>`;
 
-const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="${PAGE}"/>
-  <path d="M16 5V27M5 16H27" stroke="${ACCENT}" stroke-width="2"/>
-  <rect x="9.5" y="9.5" width="13" height="13" fill="none" stroke="#43403A" stroke-width="1"/>
-</svg>`;
-
 /**
  * A card for one project. Same furniture as the site card, with the project's
  * name where the person's name goes, so a shared project link is recognisably
@@ -117,7 +115,6 @@ function frontmatter(source) {
 }
 
 await sharp(Buffer.from(card)).png({ compressionLevel: 9 }).toFile(join(PUBLIC, 'og.png'));
-await sharp(Buffer.from(icon)).resize(180, 180).png({ compressionLevel: 9 }).toFile(join(PUBLIC, 'apple-touch-icon.png'));
 
 await mkdir(join(PUBLIC, 'og'), { recursive: true });
 const files = (await readdir(PROJECTS)).filter((f) => f.endsWith('.md') && !f.startsWith('_'));
@@ -132,6 +129,6 @@ for (const file of files) {
   made.push(slug);
 }
 
-console.log('Wrote public/og.png (1200x630) and public/apple-touch-icon.png (180x180).');
+console.log('Wrote public/og.png (1200x630).');
 console.log(`Wrote ${made.length} project card(s): ${made.join(', ')}.`);
 console.log('Look at them before shipping: text rendering depends on the fonts on this machine.');

@@ -150,14 +150,15 @@ than any markup, and none of them can be done from this repo.
 
 ### Do these first
 
-- [ ] **Fix the LinkedIn headline.** `linkedin.com/in/abbasalikhan-au` currently
-      reads "AI Automation, Business Analysis, Data", which does not match
-      "AI engineer". A search engine cross-checks the site's claim
-      against your strongest external profile, and a mismatch stalls the whole
-      thing. Every other signal is downstream of this one.
-- [ ] Set the LinkedIn **website field** to `https://abbasalikhan.com` and open
-      the About section with "Abbas Ali Khan is an AI engineer based in
-      Melbourne, Australia."
+- [x] ~~LinkedIn headline.~~ Done. It reads "Conversational AI Engineer | Voice &
+      Agentic Systems | Discovery to Production", with Melbourne, Victoria,
+      Australia as the location, which agrees with the site's "AI engineer in
+      Melbourne". Keep the two in step if either changes.
+- [ ] **Link LinkedIn back to the site** so the profile and the site point at
+      each other (the site already links out, with `rel="me"` and `sameAs`):
+      a line in About naming abbasalikhan.com, a Featured link, and the
+      Contact info website field. Check "Edit public profile & URL" shows
+      About and Featured publicly, or search engines never see them.
 - [x] ~~Add a portrait.~~ Done. `src/assets/portrait.jpg`, shown on /about/ and
       declared in the Person schema. To replace it, drop a new square image over
       that file. `src/assets/portrait-original.jpg` is the uncropped source, kept

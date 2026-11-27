@@ -338,6 +338,29 @@ for (const page of pages) {
 }
 check(deadFragments.length === 0, 'every #fragment link lands on an element that exists', `fragment links with no matching id: ${[...new Set(deadFragments)].join(', ')}`);
 
+/*
+ * Every <link href="/file.ext"> in a page head must exist in the build. The
+ * page-link check above skips file extensions, so a renamed favicon or a
+ * missing manifest would otherwise ship as a silent 404.
+ */
+const missingFiles = [];
+const linkedFiles = new Set();
+for (const page of pages) {
+  for (const tag of page.html.matchAll(/<link\b[^>]*>/g)) {
+    const href = /\shref="?(\/[^"\s>?#]*)/.exec(tag[0])?.[1];
+    if (!href || href.endsWith('/')) continue;
+    linkedFiles.add(href);
+  }
+}
+for (const href of linkedFiles) {
+  try {
+    await stat(join(DIST, href));
+  } catch {
+    missingFiles.push(href);
+  }
+}
+check(missingFiles.length === 0, `all ${linkedFiles.size} files linked from <head> exist in the build`, `linked from <head> but not built: ${missingFiles.join(', ')}`);
+
 /* -------------------------------------------------------------------- result */
 console.log(`\n${failures === 0 ? 'PASS' : 'FAIL'} — ${failures} failure(s), ${warnings} warning(s).`);
 if (failures > 0) process.exitCode = 1;
